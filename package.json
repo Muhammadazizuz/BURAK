@@ -14,6 +14,7 @@
     "train": "nodemon train.js"
   },
   "dependencies": {
+    "dotenv": "^16.0.0",
     "moment": "^2.31.0"
   },
   "devDependencies": {
