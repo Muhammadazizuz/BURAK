@@ -11,7 +11,7 @@
     "start:dev": "nodemon --exec ts-node src/server.ts",
     "build": "tsc",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "train": "nodemon --exec ts-node src/train.ts"
+    "train": "nodemon src/train.js"
   },
   "dependencies": {
     "dotenv": "^16.0.0",
