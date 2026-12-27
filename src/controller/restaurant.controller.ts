@@ -36,7 +36,7 @@ restaurantController.getSignup = (req: Request, res: Response) => {
 restaurantController.processLogin = (req: Request, res: Response) => {
     try {
         console.log("processLogin");
-        res.send("DprocessLogin")
+        res.send("processLogin")
     } catch(err) {
         console.log("Error on processLogin: ", err);
     }
