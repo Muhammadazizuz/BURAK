@@ -45,7 +45,6 @@ restaurantController.processLogin = (req: Request, res: Response) => {
 restaurantController.processSignup = async (req: Request, res: Response) => {
     try {
         console.log("processSignup");
-        console.log("body: ", req.body);
 
         const newMember: MemberInput = req.body;
         newMember.memberType = MemberType.RESTAURANT;
@@ -56,6 +55,7 @@ restaurantController.processSignup = async (req: Request, res: Response) => {
         res.send(result);
     } catch(err) {
         console.log("Error on processSignup: ", err);
+        res.send(err);
     }
 };
 
