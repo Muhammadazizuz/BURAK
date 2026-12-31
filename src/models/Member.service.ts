@@ -1,22 +1,29 @@
 import MemberModel from "../schema/Member.schema"
-import {Member, MemberInput} from "../libs/types/member"
+import {Member, MemberInput, LoginInput} from "../libs/types/member"
 import Errors, {HttpCode, Message} from "../libs/Errors"
 import { MemberType } from "../libs/enums/member.enum";
 
 class MemberService {
+
+    //service modelga xizmat qiluvchi schema chaqirib olinadi
     private readonly memberModel;
 
     constructor(){
         this.memberModel = MemberModel;
     }
-
-    public async processSignup(input: MemberInput): Promise<Member>{
+    //Promise faqat async func'lar uchun
+     public async processSignup(input: MemberInput): Promise<Member>{
+        //2
+        //db da Restaurant bor yo'qligini tekishirish:
         const exist = await this.memberModel
             .findOne({ memberType: MemberType.RESTAURANT})
-            .exec();
+            .exec(); //keyingi query kutilmaydi va resurs tejay
+        //agar 1-user hosil qilingan bo'lsa, keyingisiga yo'l qo'yilmaydi
         if (exist) throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
 
+        //1
         try {//one way:
+        //member input db da hosil qilinib ushbuda qaytariladi:
         const result = await this.memberModel.create(input);
         //other way:
         // const tempResult = new this.memberModel(input);
@@ -28,6 +35,29 @@ class MemberService {
         }
         
     }
+
+    public async processLogin(input: LoginInput) : Promise<Member>{
+        const member = await this.memberModel
+            .findOne(
+                {memberNick: input.memberNick}, 
+                {memberNick: 1, memberPassword: 1}
+            )
+            .exec();
+
+        if (!member) throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK)
+        
+        const isMatch = input.memberPassword === member.memberPassword;
+        console.log("isMatch", isMatch);
+
+        if (!isMatch){
+            throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD)
+        }
+
+        return await this.memberModel.findById(member._id).exec();
+        
+
+    }
+
 }
 
 export default MemberService;

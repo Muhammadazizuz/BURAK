@@ -11,12 +11,34 @@
 
 */
 
-/*
+/* APIs:
+
 traditional API
 Rest API
 GraphQl API
-
+...
 */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 function calSumNums(input){
