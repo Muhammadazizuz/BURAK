@@ -1,56 +1,11 @@
-/*//Project Standarts
-
-//Logging standars -> Morgan orqali
-//Naming Standards:
-    func, var, methods -> Camel goHome, getLogin
-    class -> pascal -> MemberService
-    folder-> kebab -> package-json
-    css -> snake -> button_style
-//ERROR handling
-
-
-*/
-
-/* APIs:
-
-traditional API
-Rest API
-GraphQl API
-...
-*/
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-function calSumNums(input){
-    let total = 0;
-    for(const item of input){
-        if(typeof item === "number" && Number.isFinite(item)){
-            total += item;
-        }
-    }
-    return total;
+function objectToArray(obj) {
+  return Object.entries(obj);
 }
 
-console.log(calSumNums([1, "2", true, NaN, "214332", 99]))
-console.log(calSumNums([11, "2212", true, undefined, "214332", 99]))
-console.log(calSumNums([111, "2", false, NaN, "214332", 99]))
+res1 = objectToArray({ a: 10, b: 20 }); 
+res2 = objectToArray({ ab: 10, baaa: 20, cee: 12 }); 
+
+
+console.log(res1);
+console.log(res2);
+console.log(objectToArray({ abc: 10, b: 20, kk: 90, trtr:900000 }) )
