@@ -1,11 +1,9 @@
-function objectToArray(obj) {
-  return Object.entries(obj);
+function hasProperty(obj, key) {
+  if (obj === null || typeof obj !== "object") {
+    return false;
+  }
+  return Object.prototype.hasOwnProperty.call(obj, key);
 }
 
-res1 = objectToArray({ a: 10, b: 20 }); 
-res2 = objectToArray({ ab: 10, baaa: 20, cee: 12 }); 
-
-
-console.log(res1);
-console.log(res2);
-console.log(objectToArray({ abc: 10, b: 20, kk: 90, trtr:900000 }) )
+console.log(hasProperty({ name: "BMW" }, "name")); 
+console.log(hasProperty({ name: "BMW" }, "year")); 
